@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#15232b">
 <meta name="description" content="最大8店の候補から2〜4店を選び、電車移動と食間の休憩を考慮してラーメン巡りを計画するアプリ">
-<title>麺ルート v0.3.0 | ラーメンハシゴ計画</title>
+<title>麺ルート v0.3.1 | ラーメンハシゴ計画</title>
 <style>
 :root{color-scheme:light;--bg:#f4f5f2;--card:#fff;--ink:#1e2b30;--muted:#67767c;--line:#e1e7e4;--accent:#d8503b;--accent-ink:#a63f31;--accent-bg:#fff3ee;--dark:#15232b;--green:#197354;--green-bg:#eaf6ee;--yellow:#8c5815;--yellow-bg:#fff5dc;--soft:#f6f8f7;--shadow:0 3px 14px rgba(24,45,41,.04)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP","Meiryo",sans-serif;line-height:1.6;font-size:14px}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}a{color:#14639a;text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #95c4ed;outline-offset:2px}.hero{background:var(--dark);color:#fff;padding:24px max(16px,calc((100vw - 930px)/2)) 34px;position:relative;overflow:hidden}.hero:before{content:"";height:260px;width:260px;background:radial-gradient(circle,#bb695536,transparent 70%);position:absolute;right:-70px;top:-105px;pointer-events:none}.brand{font-size:11px;letter-spacing:.17em;font-weight:800;color:#9fb6b9}.hero h1{font-size:33px;line-height:1.2;letter-spacing:-.035em;margin:11px 0 9px}.hero h1 em{color:#ffa792;font-style:normal}.ver{font-size:11px;background:#334650;color:#def0ed;padding:5px 9px;border-radius:8px;vertical-align:middle;letter-spacing:normal;margin-left:8px}.hero p{margin:0;max-width:630px;color:#c4d2d4;font-size:13px}.hero-foot{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}.hero-chip{border:1px solid #425761;color:#d9e9e8;border-radius:999px;padding:4px 10px;font-size:11px}.wrap{max-width:960px;margin:auto;padding:19px 15px 48px}.section{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:20px;margin-bottom:15px;box-shadow:var(--shadow)}h2{font-size:18px;margin:0;letter-spacing:-.02em}h3{font-size:15px;margin:0}.heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:4px}.sub{color:var(--muted);font-size:12px;margin:0 0 15px}.num{display:inline-grid;place-items:center;font-size:11px;background:#eef1f0;border-radius:8px;padding:4px 8px;margin-right:7px;color:#526269}.count{font-size:12px;font-weight:800;color:#53636b;padding:5px 10px;background:#f0f3f2;border-radius:999px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.field{display:flex;flex-direction:column;gap:4px;min-width:0}.field label{font-size:12px;font-weight:750;color:#58666d}.field input,.field select{border:1px solid #cad4d3;border-radius:10px;min-height:42px;padding:9px 10px;background:#fff;width:100%;min-width:0;color:var(--ink)}.field input:disabled{background:#eef0ef}.help{font-size:11px;color:#7d898c}.notice{font-size:12px;background:#f3f6f5;padding:10px 12px;border-radius:11px;color:#53656a;margin-top:14px}.button{border:1px solid #cfd8d8;background:#fff;color:#253941;font-weight:750;min-height:40px;padding:8px 14px;border-radius:11px;display:inline-flex;justify-content:center;align-items:center;gap:7px}.button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.button.small{padding:6px 10px;min-height:34px;font-size:12px}.button.pale{background:var(--accent-bg);color:var(--accent-ink);border-color:#f4d7ce}.button.warn{color:#a9463e}.button:hover:not(:disabled){filter:brightness(.98)}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.list{display:grid;gap:9px}.shop{border:1px solid var(--line);border-radius:13px;padding:13px 14px;background:#fff;transition:background .15s,border-color .15s}.shop.selected{background:#fffdfb;border-color:#efc6b8}.shop-head{display:flex;align-items:center;gap:9px;min-width:0}.shop-icon{border:1px solid #dde4e3;background:#f0f3f2;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:850;min-width:34px;height:34px}.shop.selected .shop-icon{background:#fae7df;color:#a94233;border-color:#f2d7ce}.shop-main{flex:1;min-width:0}.shop-title{font-size:14px;font-weight:800;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.shop-sub{font-size:11px;color:var(--muted)}.shop-controls{display:flex;align-items:center;gap:5px}.iconbtn{min-width:29px;height:31px;border:1px solid #d7e0dd;border-radius:8px;background:white;display:grid;place-items:center;color:#48606b}.iconbtn.remove{color:#af5348}.toggle{min-height:32px;padding:4px 8px;font-size:11px;font-weight:800;border-radius:9px;border:1px solid #b7c8c8;background:#f7faf9;color:#455b60;white-space:nowrap}.shop.selected .toggle{background:var(--accent);color:white;border-color:var(--accent)}.shop-details{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.shop-details summary{font-size:12px;color:#446275;font-weight:700;cursor:pointer;list-style-position:inside}.shop-form{padding-top:10px;display:grid;gap:10px}.shop-search{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}.mapbtn{font-size:11px;line-height:1.4;border:1px solid #dce5e5;padding:6px 8px;border-radius:8px;background:#f8fafa;color:#296083;display:inline-flex;align-items:center;gap:3px}.stepnote{font-size:11px;color:#707b7e;margin-top:9px}.msg{margin-top:10px;font-size:12px;color:#80532a;background:#fff7e6;border-radius:9px;padding:7px 10px}.options{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.checkline{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;cursor:pointer}.checkline input{accent-color:var(--accent);width:16px;height:16px}.two-layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lookup{border:1px solid var(--line);border-radius:13px;padding:15px;background:var(--soft)}.lookup h3{margin-bottom:9px}.lookup .grid2{gap:8px}.lookup .field select{font-size:12px}.lookup-link{display:inline-flex;align-items:center;gap:5px;margin-top:10px;justify-content:center;font-size:12px}.hint{font-size:12px;color:var(--muted);margin-top:8px}.tag{font-size:11px;color:#89603b;background:#fff0da;border-radius:7px;padding:4px 8px;white-space:nowrap}.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}.metric{background:#f3f6f4;border-radius:12px;padding:11px}.metric .value{font-size:23px;line-height:1.3;font-weight:850;letter-spacing:-.02em}.metric .label{font-size:11px;color:var(--muted);margin-top:3px}.alert{padding:11px 12px;margin:10px 0;font-size:12px;border:1px solid #f2d6b3;border-radius:10px;background:#fff8eb;color:#75572e}.alert.good{background:var(--green-bg);border-color:#cce9d7;color:#246b4f}.timeline{padding-top:3px}.timeline-row{display:grid;grid-template-columns:60px 15px minmax(0,1fr);gap:9px}.tl-time{font-weight:800;font-size:12px;text-align:right;padding-top:10px;color:#475f65}.tl-track{display:flex;flex-direction:column;align-items:center}.dot{border-radius:50%;width:11px;height:11px;border:3px solid #f9cbbd;background:var(--accent);box-sizing:content-box;margin-top:11px;flex-shrink:0}.line{width:2px;background:#dce3e1;flex:1;min-height:17px}.tl-card{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:11px}.tl-card h3{margin-bottom:3px}.tl-card.break{background:#f3f9f7;border-color:#d9eae4}.tl-card.break .break-title{color:var(--green)}.detail{font-size:12px;color:#62757b}.pills{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.pill{font-size:11px;font-weight:750;background:#f0f4f3;color:#53666a;padding:4px 7px;border-radius:7px}.pill.caution{background:#fff2e6;color:#975522}.pill.error{background:#fce9e6;color:#b73e2e}.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;font-size:12px}.links a{display:inline-flex;align-items:center;gap:4px}.spotlinks{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.spotlinks a{display:inline-flex;gap:3px;align-items:center;color:#315e76;font-size:11px;border:1px solid #d9e7e4;border-radius:8px;background:#fff;padding:5px 8px}.spotlinks a:hover{background:#f4faf8}.bottomline{padding-top:9px;border-top:1px solid var(--line);margin-top:14px}.savegrid{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.savegrid input,.savegrid select{border:1px solid #cbd7d6;border-radius:10px;padding:9px;min-height:40px;max-width:100%}.savegrid input{width:240px}.fine{font-size:12px;color:#6a7b80;line-height:1.8;margin-top:14px}.footer{text-align:center;color:#83908f;font-size:12px;padding:18px 0}.hidden{display:none!important}@media(max-width:700px){.hero{padding:22px 16px 27px}.wrap{padding:13px 10px 34px}.section{padding:16px 13px;margin-bottom:11px}.hero h1{font-size:29px}.two-layout{grid-template-columns:1fr}.shop-controls{gap:4px}.shop{padding:11px}.shop-head{gap:7px}.shop-icon{min-width:29px;height:29px}.iconbtn{min-width:27px;height:29px}.toggle{padding:4px 6px}.summary{gap:6px}.metric{padding:9px 7px}.metric .value{font-size:19px}.timeline-row{grid-template-columns:48px 12px minmax(0,1fr);gap:6px}.tl-card{padding:10px}.tl-time{font-size:11px}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:370px){.shop-controls .iconbtn{min-width:24px}.shop-icon{display:none}.shop-sub{display:none}.grid3{gap:6px}.field input,.field select{padding:8px 6px}}
 
-/* v0.3.0: make newly added candidates immediately discoverable. */
+/* v0.3.1: make newly added candidates immediately discoverable. */
 .shop.newly-added{border:2px solid var(--accent);background:#fffaf7;box-shadow:0 0 0 3px #ffe4d7}
 .new-label{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--accent);color:white;font-size:11px;font-weight:800;padding:3px 8px;margin-left:5px;white-space:nowrap}
 .shop{scroll-margin-top:16px}
 
-/* v0.3.0: mobile inputs and draft feedback */
+/* v0.3.1: mobile inputs and draft feedback */
 .draft-status{font-size:12px;color:#bfe2d2;display:flex;align-items:center;gap:6px;margin-top:10px}
 .draft-status::before{content:"";width:7px;height:7px;border-radius:50%;background:#7fcd9f;flex:none}
 .draft-status.error{color:#ffd4c1}
@@ -51,10 +51,25 @@
 .library-empty{background:#f6f8f7;border-radius:10px;text-align:center;color:var(--muted);padding:22px 12px}
 .library-error{color:#a63f31!important}
 @media(max-width:700px){.library-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.library-edit textarea,.library-import textarea{font-size:16px}.library-header .button{font-size:12px;padding:6px 9px}.library-card{padding:11px}}
+
+/* Import help: mobile-first instructions, collapsed after first-use */
+.takeout-guide{background:#f6f8f7;border:1px solid #dce5e0;border-radius:13px;padding:13px 15px}
+.takeout-guide summary{font-size:14px;font-weight:800;cursor:pointer;color:var(--ink);list-style-position:inside}
+.takeout-guide[open] summary{margin-bottom:12px}
+.takeout-guide ol{margin:9px 0 11px;padding-left:1.5em;display:grid;gap:7px;font-size:13px}
+.takeout-guide li{padding-left:3px}
+.takeout-guide h3{font-size:13px;color:#253941;margin:12px 0 4px}
+.takeout-guide .guide-platforms{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.takeout-guide .guide-platform{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.takeout-guide .guide-platform h3{margin-top:0}
+.takeout-guide .guide-platform ol{margin-bottom:0}
+.takeout-guide code{font-size:12px;overflow-wrap:anywhere;color:#315e76;background:#edf2f1;border-radius:4px;padding:3px 5px}
+.takeout-guide .guide-tip{margin:12px 0 0;font-size:12px;color:var(--muted)}
+@media(max-width:700px){.takeout-guide .guide-platforms{grid-template-columns:1fr}.takeout-guide ol{font-size:14px}.takeout-guide{padding:13px}}
 </style>
 </head>
 <body>
-<header class="hero"><div class="brand">MEN ROUTE / RAMEN HOPPING PLANNER</div><h1>麺<em>ルート</em><span class="ver">v0.3.0</span></h1><p>行きたい店を集めて、食間の休憩まで計画。ラーメン巡りの一日を、もっと自由に。</p><div class="hero-foot"><span class="hero-chip">🍜 候補は最大8店</span><span class="hero-chip">🚃 訪問は最大4店</span><span class="hero-chip">☕ カフェ・寄り道検索</span></div><p id="draftStatus" class="draft-status" role="status">このブラウザに計画を自動保存</p></header>
+<header class="hero"><div class="brand">MEN ROUTE / RAMEN HOPPING PLANNER</div><h1>麺<em>ルート</em><span class="ver">v0.3.1</span></h1><p>行きたい店を集めて、食間の休憩まで計画。ラーメン巡りの一日を、もっと自由に。</p><div class="hero-foot"><span class="hero-chip">🍜 候補は最大8店</span><span class="hero-chip">🚃 訪問は最大4店</span><span class="hero-chip">☕ カフェ・寄り道検索</span></div><p id="draftStatus" class="draft-status" role="status">このブラウザに計画を自動保存</p></header>
 <main class="wrap">
 <section class="section">
  <div class="heading"><h2><span class="num">01</span> 一日の条件</h2></div>
@@ -73,8 +88,39 @@
  <div class="heading"><h2>店舗データベース</h2><span id="libraryCount" class="count">0店舗</span></div>
  <p class="sub">Googleマップの専用リストを取り込んで、次のラーメン巡りに使う店舗を探そう。</p>
  <div class="library-area">
+  <details id="takeoutGuide" class="takeout-guide">
+   <summary>Googleマップから店舗を取り込む方法</summary>
+   <a class="button pale" href="https://takeout.google.com/" target="_blank" rel="noopener noreferrer">Google Takeoutを開く ↗</a>
+   <h3>Google Takeoutで書き出す（PC・スマホ共通）</h3>
+   <ol>
+    <li>Googleマップの保存リストを使っているGoogleアカウントでログインする。</li>
+    <li>「選択をすべて解除」を押して、<strong>Saved</strong>（保存済み）だけにチェックを入れる。</li>
+    <li>「次のステップ」を押す。1回限りのエクスポート、ZIP、メールでダウンロードリンクを送信する設定を選び、「エクスポートを作成」を押す。</li>
+    <li>完了メールが届いたらリンクからZIPをダウンロードする。書き出しに時間がかかる場合は、通知が来るまで待つ。</li>
+   </ol>
+   <div class="guide-platforms">
+    <div class="guide-platform">
+     <h3>📱 iPhone / iPad</h3>
+     <ol>
+      <li>「ファイル」アプリを開き、iCloud DriveまたはこのiPhone内の「ダウンロード」など、ZIPを保存した場所へ移動。</li>
+      <li>ZIPファイルをタップして展開し、できたフォルダの中から <code>Takeout/Saved/</code> などにある対象リストのCSVを探す。</li>
+      <li>Safariで麺ルートに戻り、下の「CSV・JSONを取り込む」を押す。「ファイルを選択」または「ブラウズ」から対象のCSVを選ぶ。</li>
+     </ol>
+    </div>
+    <div class="guide-platform">
+     <h3>💻 PC</h3>
+     <ol>
+      <li>ダウンロードしたZIPを右クリックして展開（Windowsなら「すべて展開」、Macならダブルクリック）。</li>
+      <li>展開されたフォルダで <code>Takeout/Saved/</code> などを開き、ラーメン専用リストのCSVを探す。</li>
+      <li>麺ルートに戻り、下の「CSV・JSONを取り込む」を押してCSVを選ぶ。</li>
+     </ol>
+    </div>
+   </div>
+   <p class="guide-tip">例：<code>Takeout/Saved/ラーメン.csv</code>。フォルダ名やリスト名は実際のエクスポートによって異なるよ。ZIPそのものではなく、展開後のCSVを選んでね。Googleマップ側の保存店舗は削除されない。</p>
+   <p class="guide-tip">参考：<a href="https://support.google.com/accounts/answer/3024190?hl=ja" target="_blank" rel="noopener noreferrer">Googleデータのダウンロード</a> ・ <a href="https://support.apple.com/ja-jp/102532" target="_blank" rel="noopener noreferrer">AppleのZIP展開ガイド</a></p>
+  </details>
   <div class="library-toolbar">
-   <label for="libraryFile" class="button primary" style="cursor:pointer">CSV・JSONを取り込む</label>
+   <button id="libraryChoose" type="button" class="button primary">CSV・JSONを取り込む</button>
    <input class="hidden" type="file" id="libraryFile" accept=".csv,.json,.geojson,text/csv,application/json" multiple>
    <button id="libraryManual" class="button" type="button">＋ 手動登録</button>
    <button id="libraryBackup" class="button" type="button">JSONバックアップ</button>
@@ -84,7 +130,7 @@
    <div class="field" style="margin-top:10px"><label for="libraryPaste">CSV（ヘッダー行を含む）</label><textarea id="libraryPaste" placeholder="Title,Note,URL,Address,Station,Line"></textarea></div>
    <div class="actions"><button id="libraryPasteButton" class="button pale" type="button">貼り付けたCSVを取り込む</button></div>
   </details>
-  <p class="hint" style="margin:0">Google TakeoutのZIPを解凍し、「保存済み」フォルダの対象リストのCSVを選択。住所・最寄り駅・路線がない場合は補完待ちになるよ。データはこのブラウザだけに保存し、外部への送信はしない。</p>
+  <p class="hint" style="margin:0">住所・最寄り駅・路線がない場合は補完待ちになるよ。取り込んだ店舗はこのブラウザだけに保存され、PCとスマホでは同期しない。</p>
   <div class="library-filters">
    <div class="field library-search"><label for="librarySearch">店名・住所・タグ・メモを検索</label><input id="librarySearch" type="search" placeholder="例：醤油、練馬区、池袋"></div>
    <div class="field"><label for="libraryPref">都道府県</label><select id="libraryPref"><option value="">すべて</option></select></div>
@@ -136,7 +182,7 @@
  <div id="storageStatus" class="hint" role="status"></div>
 </section>
 <div class="fine">⚠️ これは動作検証用の試作品。各店舗の営業状況、ラストオーダー、整理券、予約、売り切れ、実際の待ち時間、乗換時刻は自動では確認していないよ。行程に示す「休憩時間」は移動・行列の想定値から計算した時間で、休憩場所への往復移動や滞在可能時間を保証するものではないよ。</div>
-<footer class="footer">麺ルート v0.3.0 · 小さく作って、ラーメン巡りで育てる 🍜</footer>
+<footer class="footer">麺ルート v0.3.1 · 小さく作って、ラーメン巡りで育てる 🍜</footer>
 </main>
 <script>
 (()=>{'use strict';
@@ -242,9 +288,9 @@ const timeline=el('div','timeline');entries.forEach((x,idx)=>{
  const content=el('div');content.append(el('h3','',`${idx+1}軒目　${x.s.name||'未入力のお店'}`));content.append(el('div','detail',`${clock(x.depart)} 移動開始 → ${clock(x.arrival)} 現地着 → ${clock(x.mealStart)} 食事開始 → ${clock(x.finish)} 終了`));const pills=el('div','pills');pills.append(pill(`電車＋徒歩 ${x.transfer}分`),pill(`行列 ${x.queue}分`),pill(`食事 ${x.eat}分`));if(idx===0&&x.free>0)pills.append(pill(`開店待ち ${x.free}分`,'caution'));if(x.issues.length)pills.append(pill('営業時間注意','error'));content.append(pills);
  const links=el('div','links');links.append(link('🚃 電車移動を調べる ↗',directions(x.previous,routePlace(x.s))),link('📍 店舗を地図で見る ↗',safeMapsUrl(x.s.mapsUrl)||mapSearch(shopPlace(x.s))));content.append(links);content.append(spotLinks(x.s,false));timeline.append(rowAt(x.arrival,content));
  });out.append(timeline);out.append(el('p','fine',`行列予測合計 ${queueTotal}分。食間の最低間隔 ${gap}分（移動・行列を含む）。休憩の見込み時間は、計画上の余白を前の店の付近に寄せて表示しているよ。`));
-lastText=[`麺ルート v0.3.0｜${$('date').value||'日付未設定'}`,`出発：${clock(start)} ${$('startPoint').value}`,`最低食間：${gap}分`,...entries.map(x=>`${x.i+1}軒目 ${x.s.name}：${clock(x.arrival)}現地着 / ${clock(x.mealStart)}食事 / ${clock(x.finish)}終了${x.i>0&&x.free>=15?`（食間の自由時間 約${Math.round(x.free)}分）`:''}`),`食事終了：${clock(now)}`,warnings.length?'注意：'+warnings.join(' / '):''].join('\n');
+lastText=[`麺ルート v0.3.1｜${$('date').value||'日付未設定'}`,`出発：${clock(start)} ${$('startPoint').value}`,`最低食間：${gap}分`,...entries.map(x=>`${x.i+1}軒目 ${x.s.name}：${clock(x.arrival)}現地着 / ${clock(x.mealStart)}食事 / ${clock(x.finish)}終了${x.i>0&&x.free>=15?`（食間の自由時間 約${Math.round(x.free)}分）`:''}`),`食事終了：${clock(now)}`,warnings.length?'注意：'+warnings.join(' / '):''].join('\n');
 }
-function payload(){return {app:'麺ルート',version:'0.3.0',date:$('date').value,startTime:$('startTime').value,endTime:$('endTime').value,startPoint:$('startPoint').value,gap:number($('gap').value,0,360),suggest:$('suggest').checked,shops:shops.map(s=>({...s}))}}
+function payload(){return {app:'麺ルート',version:'0.3.1',date:$('date').value,startTime:$('startTime').value,endTime:$('endTime').value,startPoint:$('startPoint').value,gap:number($('gap').value,0,360),suggest:$('suggest').checked,shops:shops.map(s=>({...s}))}}
 function importPlan(p){if(!p||!Array.isArray(p.shops)||p.shops.length<1||p.shops.length>8)throw Error('候補1〜8店舗のデータが必要だよ。');let selectedCount=0;const imported=p.shops.map((s,i)=>{const isSelected=s.selected===undefined?i<4:!!s.selected;if(isSelected)selectedCount++;return {id:'shop'+i,libraryId:String(s.libraryId||''),mapsUrl:safeMapsUrl(s.mapsUrl),name:String(s.name||''),station:String(s.station||''),place:String(s.place||''),open:String(s.open??'11:00'),close:String(s.close??'20:00'),transfer:number(s.transfer,0,600),queue:number(s.queue,0,600),eat:number(s.eat,0,180),selected:isSelected}});if(selectedCount>4)throw Error('訪問店は4つまで選択できるよ。');shops=imported;$('date').value=p.date||$('date').value;$('startTime').value=p.startTime||'09:00';$('endTime').value=p.endTime||'19:00';$('startPoint').value=p.startPoint||'池袋駅';$('gap').value=number(p.gap,0,360);$('suggest').checked=p.suggest!==false;renderShops()}
 function getSaved(){try{const val=JSON.parse(localStorage.getItem('menroute-saved')||'{}');return val&&typeof val==='object'&&!Array.isArray(val)?Object.assign(Object.create(null),val):Object.create(null)}catch{return Object.create(null)}}
 function savedList(){const list=$('savedPlans');const cur=list.value;list.replaceChildren(new Option('保存済み計画を選択',''));Object.keys(getSaved()).forEach(name=>list.append(new Option(name,name)));if(Object.prototype.hasOwnProperty.call(getSaved(),cur))list.value=cur}
@@ -262,13 +308,13 @@ function resetPlan(useSample){
 }
 $('reset').addEventListener('click',()=>resetPlan(true));$('newPlan').addEventListener('click',()=>resetPlan(false));
 $('copy').addEventListener('click',async()=>{makePlan();if(!lastText){status('コピーする行程がまだないよ。');return}try{await navigator.clipboard.writeText(lastText);status('行程をコピーしたよ。')}catch{const a=el('textarea');a.value=lastText;document.body.append(a);a.select();try{document.execCommand('copy');status('行程をコピーしたよ。')}catch{status('コピーに失敗したよ。画面をスクリーンショットしてね。')}a.remove()}});
-$('export').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(payload(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`menroute-${$('date').value||'plan'}-v030.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+$('export').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(payload(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`menroute-${$('date').value||'plan'}-v031.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 $('import').addEventListener('change',async ev=>{const f=ev.target.files?.[0];if(!f)return;try{importPlan(JSON.parse(await f.text()));status('読み込めたよ。')}catch(err){status(`読み込みに失敗：${err.message}`)}ev.target.value=''});
 $('save').addEventListener('click',()=>{const name=$('saveName').value.trim();if(!name){status('保存名を入力してね。');return}const saved=getSaved();saved[name]=payload();try{localStorage.setItem('menroute-saved',JSON.stringify(saved));savedList();$('savedPlans').value=name;status(`「${name}」を保存したよ。`)}catch{status('ブラウザ内に保存できなかったよ。JSON書き出しを使ってね。')}});
 $('load').addEventListener('click',()=>{const name=$('savedPlans').value,p=getSaved()[name];if(!p){status('保存済み計画を選択してね。');return}try{importPlan(p);status(`「${name}」を読み込んだよ。`)}catch(err){status(err.message)}});
 $('deleteSave').addEventListener('click',()=>{const name=$('savedPlans').value;if(!name)return;const saved=getSaved();delete saved[name];try{localStorage.setItem('menroute-saved',JSON.stringify(saved));savedList();status(`「${name}」を削除したよ。`)}catch{status('削除できなかったよ。')}});
 
-/* v0.3.0: private, browser-local store library and CSV import */
+/* v0.3.1: private, browser-local store library and CSV import */
 const LIBRARY_KEY='menroute-library-v1';
 const PREFS='北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県'.split(' ');
 const PAGE_SIZE=24;
@@ -517,6 +563,8 @@ function csvValue(v){
 }
 function initializeLibrary(){
  libraryReady=true;
+ $('takeoutGuide').open=library.length===0;
+ $('libraryChoose').addEventListener('click',()=>$('libraryFile').click());
  for(const id of ['librarySearch','libraryIncomplete','libraryPref','libraryCity','libraryLine','libraryStation'])$(id).addEventListener(id==='librarySearch'?'input':'change',()=>{
   if(id==='libraryPref')$('libraryCity').value='';
   if(id==='libraryLine')$('libraryStation').value='';
