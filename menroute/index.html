@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#15232b">
+<meta name="description" content="最大8店の候補から2〜4店を選び、電車移動と食間の休憩を考慮してラーメン巡りを計画するアプリ">
+<title>麺ルート v0.2.2 | ラーメンハシゴ計画</title>
+<style>
+:root{color-scheme:light;--bg:#f4f5f2;--card:#fff;--ink:#1e2b30;--muted:#67767c;--line:#e1e7e4;--accent:#d8503b;--accent-ink:#a63f31;--accent-bg:#fff3ee;--dark:#15232b;--green:#197354;--green-bg:#eaf6ee;--yellow:#8c5815;--yellow-bg:#fff5dc;--soft:#f6f8f7;--shadow:0 3px 14px rgba(24,45,41,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP","Meiryo",sans-serif;line-height:1.6;font-size:14px}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}a{color:#14639a;text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #95c4ed;outline-offset:2px}.hero{background:var(--dark);color:#fff;padding:24px max(16px,calc((100vw - 930px)/2)) 34px;position:relative;overflow:hidden}.hero:before{content:"";height:260px;width:260px;background:radial-gradient(circle,#bb695536,transparent 70%);position:absolute;right:-70px;top:-105px;pointer-events:none}.brand{font-size:11px;letter-spacing:.17em;font-weight:800;color:#9fb6b9}.hero h1{font-size:33px;line-height:1.2;letter-spacing:-.035em;margin:11px 0 9px}.hero h1 em{color:#ffa792;font-style:normal}.ver{font-size:11px;background:#334650;color:#def0ed;padding:5px 9px;border-radius:8px;vertical-align:middle;letter-spacing:normal;margin-left:8px}.hero p{margin:0;max-width:630px;color:#c4d2d4;font-size:13px}.hero-foot{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}.hero-chip{border:1px solid #425761;color:#d9e9e8;border-radius:999px;padding:4px 10px;font-size:11px}.wrap{max-width:960px;margin:auto;padding:19px 15px 48px}.section{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:20px;margin-bottom:15px;box-shadow:var(--shadow)}h2{font-size:18px;margin:0;letter-spacing:-.02em}h3{font-size:15px;margin:0}.heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:4px}.sub{color:var(--muted);font-size:12px;margin:0 0 15px}.num{display:inline-grid;place-items:center;font-size:11px;background:#eef1f0;border-radius:8px;padding:4px 8px;margin-right:7px;color:#526269}.count{font-size:12px;font-weight:800;color:#53636b;padding:5px 10px;background:#f0f3f2;border-radius:999px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.field{display:flex;flex-direction:column;gap:4px;min-width:0}.field label{font-size:12px;font-weight:750;color:#58666d}.field input,.field select{border:1px solid #cad4d3;border-radius:10px;min-height:42px;padding:9px 10px;background:#fff;width:100%;min-width:0;color:var(--ink)}.field input:disabled{background:#eef0ef}.help{font-size:11px;color:#7d898c}.notice{font-size:12px;background:#f3f6f5;padding:10px 12px;border-radius:11px;color:#53656a;margin-top:14px}.button{border:1px solid #cfd8d8;background:#fff;color:#253941;font-weight:750;min-height:40px;padding:8px 14px;border-radius:11px;display:inline-flex;justify-content:center;align-items:center;gap:7px}.button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.button.small{padding:6px 10px;min-height:34px;font-size:12px}.button.pale{background:var(--accent-bg);color:var(--accent-ink);border-color:#f4d7ce}.button.warn{color:#a9463e}.button:hover:not(:disabled){filter:brightness(.98)}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.list{display:grid;gap:9px}.shop{border:1px solid var(--line);border-radius:13px;padding:13px 14px;background:#fff;transition:background .15s,border-color .15s}.shop.selected{background:#fffdfb;border-color:#efc6b8}.shop-head{display:flex;align-items:center;gap:9px;min-width:0}.shop-icon{border:1px solid #dde4e3;background:#f0f3f2;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:850;min-width:34px;height:34px}.shop.selected .shop-icon{background:#fae7df;color:#a94233;border-color:#f2d7ce}.shop-main{flex:1;min-width:0}.shop-title{font-size:14px;font-weight:800;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.shop-sub{font-size:11px;color:var(--muted)}.shop-controls{display:flex;align-items:center;gap:5px}.iconbtn{min-width:29px;height:31px;border:1px solid #d7e0dd;border-radius:8px;background:white;display:grid;place-items:center;color:#48606b}.iconbtn.remove{color:#af5348}.toggle{min-height:32px;padding:4px 8px;font-size:11px;font-weight:800;border-radius:9px;border:1px solid #b7c8c8;background:#f7faf9;color:#455b60;white-space:nowrap}.shop.selected .toggle{background:var(--accent);color:white;border-color:var(--accent)}.shop-details{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.shop-details summary{font-size:12px;color:#446275;font-weight:700;cursor:pointer;list-style-position:inside}.shop-form{padding-top:10px;display:grid;gap:10px}.shop-search{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}.mapbtn{font-size:11px;line-height:1.4;border:1px solid #dce5e5;padding:6px 8px;border-radius:8px;background:#f8fafa;color:#296083;display:inline-flex;align-items:center;gap:3px}.stepnote{font-size:11px;color:#707b7e;margin-top:9px}.msg{margin-top:10px;font-size:12px;color:#80532a;background:#fff7e6;border-radius:9px;padding:7px 10px}.options{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.checkline{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;cursor:pointer}.checkline input{accent-color:var(--accent);width:16px;height:16px}.two-layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lookup{border:1px solid var(--line);border-radius:13px;padding:15px;background:var(--soft)}.lookup h3{margin-bottom:9px}.lookup .grid2{gap:8px}.lookup .field select{font-size:12px}.lookup-link{display:inline-flex;align-items:center;gap:5px;margin-top:10px;justify-content:center;font-size:12px}.hint{font-size:12px;color:var(--muted);margin-top:8px}.tag{font-size:11px;color:#89603b;background:#fff0da;border-radius:7px;padding:4px 8px;white-space:nowrap}.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}.metric{background:#f3f6f4;border-radius:12px;padding:11px}.metric .value{font-size:23px;line-height:1.3;font-weight:850;letter-spacing:-.02em}.metric .label{font-size:11px;color:var(--muted);margin-top:3px}.alert{padding:11px 12px;margin:10px 0;font-size:12px;border:1px solid #f2d6b3;border-radius:10px;background:#fff8eb;color:#75572e}.alert.good{background:var(--green-bg);border-color:#cce9d7;color:#246b4f}.timeline{padding-top:3px}.timeline-row{display:grid;grid-template-columns:60px 15px minmax(0,1fr);gap:9px}.tl-time{font-weight:800;font-size:12px;text-align:right;padding-top:10px;color:#475f65}.tl-track{display:flex;flex-direction:column;align-items:center}.dot{border-radius:50%;width:11px;height:11px;border:3px solid #f9cbbd;background:var(--accent);box-sizing:content-box;margin-top:11px;flex-shrink:0}.line{width:2px;background:#dce3e1;flex:1;min-height:17px}.tl-card{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:11px}.tl-card h3{margin-bottom:3px}.tl-card.break{background:#f3f9f7;border-color:#d9eae4}.tl-card.break .break-title{color:var(--green)}.detail{font-size:12px;color:#62757b}.pills{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.pill{font-size:11px;font-weight:750;background:#f0f4f3;color:#53666a;padding:4px 7px;border-radius:7px}.pill.caution{background:#fff2e6;color:#975522}.pill.error{background:#fce9e6;color:#b73e2e}.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;font-size:12px}.links a{display:inline-flex;align-items:center;gap:4px}.spotlinks{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.spotlinks a{display:inline-flex;gap:3px;align-items:center;color:#315e76;font-size:11px;border:1px solid #d9e7e4;border-radius:8px;background:#fff;padding:5px 8px}.spotlinks a:hover{background:#f4faf8}.bottomline{padding-top:9px;border-top:1px solid var(--line);margin-top:14px}.savegrid{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.savegrid input,.savegrid select{border:1px solid #cbd7d6;border-radius:10px;padding:9px;min-height:40px;max-width:100%}.savegrid input{width:240px}.fine{font-size:12px;color:#6a7b80;line-height:1.8;margin-top:14px}.footer{text-align:center;color:#83908f;font-size:12px;padding:18px 0}.hidden{display:none!important}@media(max-width:700px){.hero{padding:22px 16px 27px}.wrap{padding:13px 10px 34px}.section{padding:16px 13px;margin-bottom:11px}.hero h1{font-size:29px}.two-layout{grid-template-columns:1fr}.shop-controls{gap:4px}.shop{padding:11px}.shop-head{gap:7px}.shop-icon{min-width:29px;height:29px}.iconbtn{min-width:27px;height:29px}.toggle{padding:4px 6px}.summary{gap:6px}.metric{padding:9px 7px}.metric .value{font-size:19px}.timeline-row{grid-template-columns:48px 12px minmax(0,1fr);gap:6px}.tl-card{padding:10px}.tl-time{font-size:11px}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:370px){.shop-controls .iconbtn{min-width:24px}.shop-icon{display:none}.shop-sub{display:none}.grid3{gap:6px}.field input,.field select{padding:8px 6px}}
+
+/* v0.2.2: make newly added candidates immediately discoverable. */
+.shop.newly-added{border:2px solid var(--accent);background:#fffaf7;box-shadow:0 0 0 3px #ffe4d7}
+.new-label{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--accent);color:white;font-size:11px;font-weight:800;padding:3px 8px;margin-left:5px;white-space:nowrap}
+.shop{scroll-margin-top:16px}
+
+/* v0.2.2: mobile inputs and draft feedback */
+.draft-status{font-size:12px;color:#bfe2d2;display:flex;align-items:center;gap:6px;margin-top:10px}
+.draft-status::before{content:"";width:7px;height:7px;border-radius:50%;background:#7fcd9f;flex:none}
+.draft-status.error{color:#ffd4c1}
+.draft-status.error::before{background:#f1a285}
+.shop input[type="text"]{scroll-margin:20px}
+.button:focus-visible{outline-offset:3px}
+@media(max-width:700px){.field input,.field select,.savegrid input,.savegrid select{font-size:16px}.iconbtn{min-height:36px}.toggle{min-height:36px}.hero p{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="brand">MEN ROUTE / RAMEN HOPPING PLANNER</div><h1>麺<em>ルート</em><span class="ver">v0.2.2</span></h1><p>行きたい店を集めて、食間の休憩まで計画。ラーメン巡りの一日を、もっと自由に。</p><div class="hero-foot"><span class="hero-chip">🍜 候補は最大8店</span><span class="hero-chip">🚃 訪問は最大4店</span><span class="hero-chip">☕ カフェ・寄り道検索</span></div><p id="draftStatus" class="draft-status" role="status">このブラウザに計画を自動保存</p></header>
+<main class="wrap">
+<section class="section">
+ <div class="heading"><h2><span class="num">01</span> 一日の条件</h2></div>
+ <p class="sub">いつ・どこから出発するか、何分くらい食間を空けたいか決めよう。</p>
+ <div class="grid2">
+  <div class="field"><label for="date">訪問日</label><input id="date" type="date"></div>
+  <div class="field"><label for="startTime">出発時刻</label><input id="startTime" type="time" value="09:00"></div>
+  <div class="field"><label for="startPoint">出発地</label><input id="startPoint" value="池袋駅" placeholder="池袋駅"></div>
+  <div class="field"><label for="endTime">帰路に就きたい時刻</label><input id="endTime" type="time" value="19:00"></div>
+  <div class="field"><label for="gap">食べ終わりから次の食事開始までの最低時間（分）</label><input id="gap" type="number" min="0" max="360" value="90" step="5" inputmode="numeric"><div class="help">移動・行列もこの時間に含まれるよ</div></div>
+ </div>
+ <div class="notice">📌 電車の所要時間・営業時間・行列は、まだ自動取得しない試作版。入力した見込み時間に基づいて行程を作るよ。</div>
+</section>
+<section class="section">
+ <div class="heading"><h2><span class="num">02</span> 行きたいラーメン店</h2><span class="count" id="counter">5 / 8候補・3 / 4訪問</span></div>
+ <p class="sub">候補は8店まで。「＋ 候補店を追加」を押すと、新しいカードの編集欄が自動で開くよ。訪問するお店だけ「＋ 訪問」を押してね。</p>
+ <div id="shops" class="list"></div>
+ <div class="actions"><button class="button pale" id="add" type="button">＋ 候補店を追加</button><button class="button" id="newPlan" type="button">新規計画</button><button class="button" id="reset" type="button">サンプルに戻す</button></div>
+ <div class="stepnote">※「移動時間」は、今選んでいる訪問順での「前の訪問店から」の概算だよ。訪問先や順番を変えたときは再確認してね。</div>
+ <div id="selectionMessage" class="msg hidden" role="status"></div>
+</section>
+<section class="section">
+ <div class="heading"><h2><span class="num">03</span> カフェ・寄り道スポット検索</h2><span class="tag">APIキー不要</span></div>
+ <p class="sub">お店の周辺か最寄り駅の周辺を指定して、Googleマップで探せるよ。候補店でも訪問店でもOK。</p>
+ <div class="lookup">
+  <div class="grid2">
+   <div class="field"><label for="targetShop">どのお店の付近？</label><select id="targetShop"></select></div>
+   <div class="field"><label for="targetArea">検索する場所</label><select id="targetArea"><option value="shop">ラーメン店の周辺</option><option value="station">最寄り駅の周辺</option></select></div>
+   <div class="field"><label for="spotType">探すスポット</label><select id="spotType"><option value="カフェ">☕ カフェ</option><option value="喫茶店">🍮 喫茶店</option><option value="公園">🌳 公園</option><option value="書店">📚 書店</option><option value="図書館">📖 図書館</option><option value="休憩 ラウンジ">🛋️ 休憩ラウンジ</option><option value="日帰り温泉 スーパー銭湯">♨️ 銭湯・スパ</option><option value="映画館">🎬 映画館</option><option value="コワーキングスペース">💻 作業スペース</option></select></div>
+  </div>
+  <a id="lookupLink" class="button primary lookup-link" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Googleマップで探す ↗</a>
+  <p id="lookupHint" class="hint"></p>
+ </div>
+ <p class="stepnote">地図上の実際の店舗・営業時間・混雑度はGoogleマップで確認してね。アプリ内に検索結果を取り込む機能は今後の開発候補だよ。</p>
+</section>
+<section class="section" id="result">
+ <div class="heading"><h2><span class="num">04</span> 一日の行程表</h2><button id="calc" class="button primary small" type="button">行程を更新</button></div>
+ <p class="sub">前の食事終了から次の食事までに確保できる時間を自動計算。休憩できそうな場所もその場で検索できるよ。</p>
+ <div class="options"><label class="checkline"><input type="checkbox" id="suggest" checked>カフェ以外の寄り道候補も表示する</label></div>
+ <div id="output" aria-live="polite"></div>
+ <div class="actions bottomline"><button class="button" id="copy" type="button">行程をコピー</button><button class="button" id="export" type="button">JSONで書き出す</button><label for="import" class="button" style="cursor:pointer">JSONを読み込む</label><input class="hidden" type="file" id="import" accept="application/json,.json"></div>
+</section>
+<section class="section">
+ <div class="heading"><h2><span class="num">05</span> 計画を保存する</h2></div>
+ <p class="sub">入力途中の計画は自動保存されるよ。ここでは名前を付けて複数の計画を保存できる。端末間の同期はないので、共有するならJSON書き出しを使ってね。</p>
+ <div class="savegrid"><input id="saveName" aria-label="保存名" value="休日のラーメン巡り"><button id="save" class="button primary" type="button">保存する</button></div>
+ <div class="savegrid" style="margin-top:9px"><select id="savedPlans" aria-label="保存した計画"><option value="">保存済み計画を選択</option></select><button id="load" class="button" type="button">読み込む</button><button id="deleteSave" class="button warn" type="button">削除</button></div>
+ <div id="storageStatus" class="hint" role="status"></div>
+</section>
+<div class="fine">⚠️ これは動作検証用の試作品。各店舗の営業状況、ラストオーダー、整理券、予約、売り切れ、実際の待ち時間、乗換時刻は自動では確認していないよ。行程に示す「休憩時間」は移動・行列の想定値から計算した時間で、休憩場所への往復移動や滞在可能時間を保証するものではないよ。</div>
+<footer class="footer">麺ルート v0.2.2 · 小さく作って、ラーメン巡りで育てる 🍜</footer>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const sample=()=>[
+ {id:'a',name:'サンプル店A',station:'東京駅',place:'',open:'11:00',close:'15:00',transfer:35,queue:35,eat:20,selected:true},
+ {id:'b',name:'サンプル店B',station:'神田駅',place:'',open:'11:30',close:'16:00',transfer:25,queue:30,eat:20,selected:true},
+ {id:'c',name:'サンプル店C',station:'高田馬場駅',place:'',open:'17:30',close:'21:00',transfer:30,queue:35,eat:25,selected:true},
+ {id:'d',name:'サンプル候補D',station:'渋谷駅',place:'',open:'11:00',close:'20:00',transfer:35,queue:30,eat:20,selected:false},
+ {id:'e',name:'サンプル候補E',station:'新宿駅',place:'',open:'11:00',close:'20:00',transfer:30,queue:30,eat:20,selected:false}
+];
+let shops=sample(),lastText='';let debounce;
+const DRAFT_KEY='menroute-draft-v1';
+const number=(v,lo=0,hi=600)=>{let n=Number(v);return Number.isFinite(n)?Math.max(lo,Math.min(hi,n)):lo};
+const mins=s=>{const m=/^(\d\d?):(\d\d)$/.exec(s||'');return m&&Number(m[1])<24&&Number(m[2])<60?Number(m[1])*60+Number(m[2]):null};
+const clock=m=>{const d=Math.floor(m/1440),t=((m%1440)+1440)%1440;return `${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}${d?` (翌日${d>1?`+${d-1}`:''})`:''}`};
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
+const selected=()=>shops.filter(s=>s.selected);
+const routePlace=s=>[s.name,s.station||s.place].filter(Boolean).join(' ')||'不明な場所';
+const stationName=s=>{const t=(s.station||'').trim();return !t?'':/駅$/.test(t)?t:`${t}駅`};
+const shopPlace=s=>[s.name?.trim(),s.place?.trim()||stationName(s)].filter(Boolean).join(' ');
+function mapSearch(query){const url=new URL('https://www.google.com/maps/search/');url.searchParams.set('api','1');url.searchParams.set('query',query);return url.href}
+function directions(origin,destination){const url=new URL('https://www.google.com/maps/dir/');url.searchParams.set('api','1');url.searchParams.set('origin',origin);url.searchParams.set('destination',destination);url.searchParams.set('travelmode','transit');return url.href}
+function spotUrl(s,kind='カフェ',where='shop'){
+ const area=where==='station'?(stationName(s)||shopPlace(s)||'東京'):(shopPlace(s)||stationName(s)||'東京');
+ return mapSearch(`${kind} ${area} 周辺`);
+}
+function link(txt,url,cls=''){const a=el('a',cls,txt);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
+function inputField(s,idx,key,label,type,attrs={}){const w=el('div','field'),l=el('label','',label),i=el('input');i.id=`s-${s.id.replace(/[^a-zA-Z0-9_-]/g,'')}-${key}`;l.htmlFor=i.id;i.type=type;i.value=s[key]??'';for(const [k,v] of Object.entries(attrs))i.setAttribute(k,v);i.addEventListener('input',()=>{s[key]=type==='number'?number(i.value,0,600):i.value;if(key==='name'||key==='station'||key==='place'){updateShopLabels();updateLinksInShopCards();refreshSpotLookup();}recalc()});w.append(l,i);return w}
+function button(txt,title,action,disabled=false,cls='iconbtn'){const b=el('button',cls,txt);b.type='button';b.title=title;b.setAttribute('aria-label',title);b.disabled=disabled;b.addEventListener('click',action);return b}
+function showMessage(s){$('selectionMessage').textContent=s;$('selectionMessage').classList.toggle('hidden',!s)}
+function updateShopLabels(){document.querySelectorAll('[data-shop-title]').forEach(span=>{const s=shops.find(x=>x.id===span.dataset.shopTitle);if(s)span.textContent=s.name||'名前未入力の候補'});document.querySelectorAll('[data-shop-sub]').forEach(span=>{const s=shops.find(x=>x.id===span.dataset.shopSub);if(s)span.textContent=s.station||'最寄り駅未入力'})}
+function renderShops(){const root=$('shops');const opened=new Set([...root.querySelectorAll('.shop')].filter(c=>c.querySelector('details')?.open).map(c=>c.dataset.shopId));root.replaceChildren();shops.forEach((s,idx)=>{
+ const card=el('div',`shop${s.selected?' selected':''}`);card.dataset.shopId=s.id;const head=el('div','shop-head');head.append(el('span','shop-icon',String(idx+1)));
+ const main=el('div','shop-main');const title=el('span','shop-title',s.name||'名前未入力の候補');title.dataset.shopTitle=s.id;const sub=el('span','shop-sub',s.station||'最寄り駅未入力');sub.dataset.shopSub=s.id;main.append(title,sub);head.append(main);
+ const ctl=el('div','shop-controls');ctl.append(button(s.selected?'✓ 訪問':'＋ 訪問',s.selected?'行程から外す':'行程に追加',()=>toggleShop(s.id),false,'toggle'),button('↑','一つ上に移動',()=>moveShop(idx,-1),idx===0),button('↓','一つ下に移動',()=>moveShop(idx,1),idx===shops.length-1),button('×','候補を削除',()=>removeShop(idx),shops.length<=1,'iconbtn remove'));head.append(ctl);card.append(head);
+ const details=el('details','shop-details');details.open=opened.has(s.id);const summary=el('summary','','お店の情報・見込み時間を編集');details.append(summary);const form=el('div','shop-form');const g1=el('div','grid2');g1.append(inputField(s,idx,'name','店名','text',{placeholder:'例：ラーメン〇〇'}),inputField(s,idx,'station','最寄り駅','text',{placeholder:'例：新宿駅'}));form.append(g1);
+ const address=el('div','grid2');address.append(inputField(s,idx,'place','場所の補足（任意）','text',{placeholder:'例：東京都〇〇区'}));form.append(address);
+ const g2=el('div','grid3');g2.append(inputField(s,idx,'open','開店','time'),inputField(s,idx,'close','閉店','time'),inputField(s,idx,'transfer','前の店からの移動（分）','number',{min:0,max:600,step:5,inputmode:'numeric'}));form.append(g2);
+ const g3=el('div','grid2');g3.append(inputField(s,idx,'queue','行列の予想（分）','number',{min:0,max:600,step:5,inputmode:'numeric'}),inputField(s,idx,'eat','食事時間（分）','number',{min:0,max:180,step:5,inputmode:'numeric'}));form.append(g3);details.append(form);card.append(details);
+ const searches=el('div','shop-search');searches.append(link('☕ 店の近くのカフェ ↗',spotUrl(s,'カフェ','shop'),'mapbtn'),link('🚉 駅の近くのカフェ ↗',spotUrl(s,'カフェ','station'),'mapbtn'));card.append(searches);root.append(card)
+ });$('counter').textContent=`${shops.length} / 8候補・${selected().length} / 4訪問`;$('add').disabled=shops.length>=8;$('add').textContent=shops.length>=8?'候補は8件まで（上限）':'＋ 候補店を追加';refreshSpotLookup();recalc()}
+function updateLinksInShopCards(){document.querySelectorAll('.shop').forEach((card,i)=>{const links=card.querySelectorAll('.shop-search a');if(links.length===2){links[0].href=spotUrl(shops[i],'カフェ','shop');links[1].href=spotUrl(shops[i],'カフェ','station')}})}
+function toggleShop(id){const s=shops.find(x=>x.id===id);if(!s)return;if(!s.selected&&selected().length>=4){showMessage('訪問する店舗は最大4店だよ。別のお店を行程から外してから追加してね。');return}s.selected=!s.selected;showMessage('訪問先や順序が変わったら、選択したお店の移動時間を確認してね。');renderShops()}
+function moveShop(i,offset){const j=i+offset;if(j<0||j>=shops.length)return;[shops[i],shops[j]]=[shops[j],shops[i]];renderShops();showMessage('訪問順が変わったよ。移動時間は旧設定のままだから確認してね。')}
+function removeShop(i){if(shops.length<2)return;shops.splice(i,1);renderShops();showMessage('候補を削除したよ。選択したお店の移動時間を確認してね。')}
+function addShop(){
+ if(shops.length>=8){showMessage('候補は最大8件だよ。別の候補を削除すると追加できるよ。');return}
+ const s={id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:'',station:'',place:'',open:'',close:'',transfer:30,queue:30,eat:20,selected:false};
+ shops.push(s);
+ renderShops();
+ const card=Array.from($('shops').children).find(e=>e.dataset.shopId===s.id);
+ if(card){
+  card.classList.add('newly-added');
+  const title=card.querySelector('.shop-main');
+  if(title)title.append(el('span','new-label','新しく追加'));
+  const details=card.querySelector('details');
+  if(details)details.open=true;
+  // Important for mobile: formerly the new card was appended off-screen,
+  // making the button appear to do nothing.
+  card.scrollIntoView({block:'start',behavior:'auto'});
+  const nameInput=card.querySelector('input[type="text"]');
+  if(nameInput){try{nameInput.focus({preventScroll:true})}catch{nameInput.focus()}}
+ }
+ showMessage(`候補を追加したよ（${shops.length}/8件）。店名と最寄り駅を入力してね。訪問する場合は「＋ 訪問」を押してね。`);
+}
+function refreshSpotLookup(){const target=$('targetShop');const current=target.value;target.replaceChildren();shops.forEach(s=>target.append(new Option(s.name||'未入力の候補',s.id)));if(shops.some(s=>s.id===current))target.value=current;else target.value=shops[0]?.id||'';updateSpotLink()}
+function updateSpotLink(){const s=shops.find(x=>x.id===$('targetShop').value)||shops[0];if(!s)return;const where=$('targetArea').value,kind=$('spotType').value;const url=spotUrl(s,kind,where);$('lookupLink').href=url;const place=where==='station'?(stationName(s)||'駅未入力（店名で代用）'):(shopPlace(s)||'お店の場所未入力');$('lookupHint').textContent=`「${place}」の周辺にある「${kind}」を探す。地図に表示される検索結果はGoogleマップ側のものだよ。`}
+function saveDraft(){
+ const status=$('draftStatus');
+ try{localStorage.setItem(DRAFT_KEY,JSON.stringify(payload()));status.classList.remove('error');status.textContent='入力途中の計画はこのブラウザに自動保存済み'}
+ catch{status.classList.add('error');status.textContent='自動保存できない環境：JSONで保存してね'}
+}
+function recalc(){saveDraft();clearTimeout(debounce);debounce=setTimeout(makePlan,35)}
+function pill(txt,cls=''){return el('span',`pill ${cls}`,txt)}
+function rowAt(time,content,breakRow=false){const row=el('div','timeline-row');const label=el('div','tl-time',clock(time));const track=el('div','tl-track');track.append(el('div','dot'),el('div','line'));const card=el('div',`tl-card${breakRow?' break':''}`);card.append(content);row.append(label,track,card);return row}
+function spotLinks(s,includeOther){const box=el('div','spotlinks');box.append(link('☕ 店の近くのカフェ ↗',spotUrl(s,'カフェ','shop')),link('🚉 駅の近くのカフェ ↗',spotUrl(s,'カフェ','station')));if(includeOther)box.append(link('🌳 公園 ↗',spotUrl(s,'公園','station')),link('📚 書店 ↗',spotUrl(s,'書店','station')));return box}
+function otherSpots(s,duration){const box=el('div','spotlinks');const d=duration>=80?[['♨️ 銭湯・スパ','日帰り温泉 スーパー銭湯'],['📖 図書館','図書館'],['💻 作業スペース','コワーキングスペース']]:duration>=35?[['📚 書店','書店'],['🌳 公園','公園'],['📖 図書館','図書館']]:[['🌳 公園','公園'],['📚 書店','書店']];d.forEach(([label,kind])=>box.append(link(label+' ↗',spotUrl(s,kind,'station'))));return box}
+function makePlan(){const out=$('output');out.replaceChildren();const visiting=selected();if(visiting.length===0){out.append(el('div','alert','まず行程に入れるお店を選んでね。'));lastText='';return}
+let start=mins($('startTime').value);if(start===null)start=540;let now=start,prevFinish=null,previous=$('startPoint').value.trim()||'出発地',queueTotal=0;const warnings=[],entries=[],gap=number($('gap').value,0,360),showSpots=$('suggest').checked;
+if(visiting.length<2)warnings.push('現在は1店舗だけ選択しているよ。2〜4店舗を選ぶとハシゴ計画として使えるよ。');
+for(let i=0;i<visiting.length;i++){
+ const s=visiting[i],transfer=number(s.transfer,0,600),queue=number(s.queue,0,600),eat=number(s.eat,0,180),openRaw=mins(s.open),closeRaw=mins(s.close),open0=openRaw??0,close0=closeRaw??1440;
+ if(!s.name.trim())warnings.push('店名が未入力の訪問店があります。');
+ if(openRaw===null||closeRaw===null)warnings.push(`${s.name||'未入力の店'}：営業時間が未入力。計算は仮の時刻で実施。`);
+ let open=open0,close=close0;
+ if(close<=open)close+=1440;
+ if(i>0&&prevFinish>=1440){const day=Math.floor(prevFinish/1440);open+=day*1440;close+=day*1440;}
+ let depart,arrival,mealStart,free=0;
+ if(prevFinish===null){depart=start;arrival=depart+transfer;mealStart=Math.max(arrival,open)+queue;free=Math.max(0,open-arrival)}
+ else{const best=Math.max(prevFinish+transfer+queue,open+queue,prevFinish+gap);free=Math.max(0,best-(prevFinish+transfer+queue));depart=prevFinish+free;arrival=depart+transfer;mealStart=arrival+queue}
+ const finish=mealStart+eat;const issues=[];
+ if(arrival>=close)issues.push('入列が閉店時間以降');else if(mealStart>=close)issues.push('食事開始が閉店時間以降');else if(finish>close)issues.push('食事終了が閉店時刻を超過');
+ if(issues.length)warnings.push(`${s.name||'無名店'}：${issues.join('・')}`);
+ entries.push({s,i,previous,depart,arrival,mealStart,finish,free,transfer,queue,eat,issues,prevFinish});now=finish;prevFinish=finish;previous=routePlace(s);queueTotal+=queue;
+}
+const end=mins($('endTime').value);if(end!==null&&now>end)warnings.push(`最後の食事終了 ${clock(now)} が帰路希望時刻 ${clock(end)} より遅いよ。帰りの移動時間は含まないよ。`);
+const summary=el('div','summary');for(const [val,label] of [[clock(start),'出発'],[clock(now),'最後の食事終了'],[`${Math.floor((now-start)/60)}時間${String((now-start)%60).padStart(2,'0')}分`,'合計（帰路除く）']]){const m=el('div','metric');m.append(el('div','value',val),el('div','label',label));summary.append(m)}out.append(summary);
+out.append(el('div',warnings.length?'alert':'alert good',warnings.length?`⚠️ ${warnings.length}件の確認ポイントがあるよ。`:'✓ 入力条件から計算すると、閉店前に食べ終われる見込みだよ。'));
+for(const warning of warnings)out.append(el('div','alert',warning));
+const timeline=el('div','timeline');entries.forEach((x,idx)=>{
+ if(idx>0&&x.free>=15){const target=entries[idx-1].s;const freeCard=el('div');freeCard.append(el('h3','break-title',`☕ 食間の自由時間 約${Math.round(x.free)}分`));freeCard.append(el('div','detail',`${clock(x.prevFinish)}〜${clock(x.depart)}の間を休憩に使える想定。移動はその後に${x.transfer}分。`));freeCard.append(el('div','hint',`前の店「${target.name}」の周辺・最寄駅で探そう。次の「${x.s.name}」付近に移して休む場合は移動時刻を調整してね。`));freeCard.append(spotLinks(target,false));if(showSpots)freeCard.append(otherSpots(target,x.free));timeline.append(rowAt(x.prevFinish,freeCard,true));}
+ const content=el('div');content.append(el('h3','',`${idx+1}軒目　${x.s.name||'未入力のお店'}`));content.append(el('div','detail',`${clock(x.depart)} 移動開始 → ${clock(x.arrival)} 現地着 → ${clock(x.mealStart)} 食事開始 → ${clock(x.finish)} 終了`));const pills=el('div','pills');pills.append(pill(`電車＋徒歩 ${x.transfer}分`),pill(`行列 ${x.queue}分`),pill(`食事 ${x.eat}分`));if(idx===0&&x.free>0)pills.append(pill(`開店待ち ${x.free}分`,'caution'));if(x.issues.length)pills.append(pill('営業時間注意','error'));content.append(pills);
+ const links=el('div','links');links.append(link('🚃 電車移動を調べる ↗',directions(x.previous,routePlace(x.s))),link('📍 店舗を地図で見る ↗',mapSearch(shopPlace(x.s))));content.append(links);content.append(spotLinks(x.s,false));timeline.append(rowAt(x.arrival,content));
+ });out.append(timeline);out.append(el('p','fine',`行列予測合計 ${queueTotal}分。食間の最低間隔 ${gap}分（移動・行列を含む）。休憩の見込み時間は、計画上の余白を前の店の付近に寄せて表示しているよ。`));
+lastText=[`麺ルート v0.2.2｜${$('date').value||'日付未設定'}`,`出発：${clock(start)} ${$('startPoint').value}`,`最低食間：${gap}分`,...entries.map(x=>`${x.i+1}軒目 ${x.s.name}：${clock(x.arrival)}現地着 / ${clock(x.mealStart)}食事 / ${clock(x.finish)}終了${x.i>0&&x.free>=15?`（食間の自由時間 約${Math.round(x.free)}分）`:''}`),`食事終了：${clock(now)}`,warnings.length?'注意：'+warnings.join(' / '):''].join('\n');
+}
+function payload(){return {app:'麺ルート',version:'0.2.2',date:$('date').value,startTime:$('startTime').value,endTime:$('endTime').value,startPoint:$('startPoint').value,gap:number($('gap').value,0,360),suggest:$('suggest').checked,shops:shops.map(s=>({...s}))}}
+function importPlan(p){if(!p||!Array.isArray(p.shops)||p.shops.length<1||p.shops.length>8)throw Error('候補1〜8店舗のデータが必要だよ。');let selectedCount=0;const imported=p.shops.map((s,i)=>{const isSelected=s.selected===undefined?i<4:!!s.selected;if(isSelected)selectedCount++;return {id:'shop'+i,name:String(s.name||''),station:String(s.station||s.place||''),place:String(s.place||''),open:String(s.open??'11:00'),close:String(s.close??'20:00'),transfer:number(s.transfer,0,600),queue:number(s.queue,0,600),eat:number(s.eat,0,180),selected:isSelected}});if(selectedCount>4)throw Error('訪問店は4つまで選択できるよ。');shops=imported;$('date').value=p.date||$('date').value;$('startTime').value=p.startTime||'09:00';$('endTime').value=p.endTime||'19:00';$('startPoint').value=p.startPoint||'池袋駅';$('gap').value=number(p.gap,0,360);$('suggest').checked=p.suggest!==false;renderShops()}
+function getSaved(){try{const val=JSON.parse(localStorage.getItem('menroute-saved')||'{}');return val&&typeof val==='object'&&!Array.isArray(val)?Object.assign(Object.create(null),val):Object.create(null)}catch{return Object.create(null)}}
+function savedList(){const list=$('savedPlans');const cur=list.value;list.replaceChildren(new Option('保存済み計画を選択',''));Object.keys(getSaved()).forEach(name=>list.append(new Option(name,name)));if(Object.prototype.hasOwnProperty.call(getSaved(),cur))list.value=cur}
+function status(msg){$('storageStatus').textContent=msg}
+for(const id of ['date','startTime','endTime','startPoint','gap','suggest'])$(id).addEventListener('input',recalc);
+for(const id of ['targetShop','targetArea','spotType'])$(id).addEventListener('change',updateSpotLink);
+$('add').addEventListener('click',addShop);$('calc').addEventListener('click',makePlan);
+function resetPlan(useSample){
+ if(!confirm('編集中の計画を置き換えます。名前付きで保存した計画は残ります。続けますか？'))return;
+ shops=useSample?sample():[{id:'new'+Date.now(),name:'',station:'',place:'',open:'',close:'',transfer:30,queue:30,eat:20,selected:false}];
+ $('startTime').value='09:00';$('endTime').value='19:00';$('startPoint').value='池袋駅';$('gap').value='90';$('suggest').checked=true;
+ renderShops();
+ if(!useSample){const card=$('shops').querySelector('.shop');if(card){card.querySelector('details').open=true;card.querySelector('input[type="text"]').focus()}}
+ showMessage(useSample?'サンプルに戻したよ。':'新しい計画を作ったよ。最初の候補店から入力してね。');
+}
+$('reset').addEventListener('click',()=>resetPlan(true));$('newPlan').addEventListener('click',()=>resetPlan(false));
+$('copy').addEventListener('click',async()=>{makePlan();if(!lastText){status('コピーする行程がまだないよ。');return}try{await navigator.clipboard.writeText(lastText);status('行程をコピーしたよ。')}catch{const a=el('textarea');a.value=lastText;document.body.append(a);a.select();try{document.execCommand('copy');status('行程をコピーしたよ。')}catch{status('コピーに失敗したよ。画面をスクリーンショットしてね。')}a.remove()}});
+$('export').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(payload(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`menroute-${$('date').value||'plan'}-v022.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+$('import').addEventListener('change',async ev=>{const f=ev.target.files?.[0];if(!f)return;try{importPlan(JSON.parse(await f.text()));status('読み込めたよ。')}catch(err){status(`読み込みに失敗：${err.message}`)}ev.target.value=''});
+$('save').addEventListener('click',()=>{const name=$('saveName').value.trim();if(!name){status('保存名を入力してね。');return}const saved=getSaved();saved[name]=payload();try{localStorage.setItem('menroute-saved',JSON.stringify(saved));savedList();$('savedPlans').value=name;status(`「${name}」を保存したよ。`)}catch{status('ブラウザ内に保存できなかったよ。JSON書き出しを使ってね。')}});
+$('load').addEventListener('click',()=>{const name=$('savedPlans').value,p=getSaved()[name];if(!p){status('保存済み計画を選択してね。');return}try{importPlan(p);status(`「${name}」を読み込んだよ。`)}catch(err){status(err.message)}});
+$('deleteSave').addEventListener('click',()=>{const name=$('savedPlans').value;if(!name)return;const saved=getSaved();delete saved[name];try{localStorage.setItem('menroute-saved',JSON.stringify(saved));savedList();status(`「${name}」を削除したよ。`)}catch{status('削除できなかったよ。')}});
+const today=new Date();$('date').value=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');try{
+ const draft=localStorage.getItem(DRAFT_KEY);
+ if(draft){importPlan(JSON.parse(draft));$('draftStatus').textContent='前回の入力途中の計画を復元したよ'}
+ else renderShops();
+}catch{renderShops()}
+savedList();
+})();
+</script>
+</body>
+</html>
