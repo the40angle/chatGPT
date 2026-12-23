@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f5ef">
+<title>ひとことタスク</title>
+<style>
+:root{color-scheme:light;--paper:#f5f5ef;--card:#fff;--ink:#22312b;--muted:#65726a;--line:#e1e7de;--green:#226045;--soft:#e9f2e9;--danger:#a34949;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Hiragino Sans","Meiryo",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink)}
+main{max-width:660px;margin:0 auto;padding:52px 20px 40px}
+header{display:flex;align-items:center;gap:13px;margin-bottom:28px}
+.logo{width:48px;height:48px;background:var(--green);color:white;border-radius:15px;display:grid;place-items:center;font-size:27px;font-weight:800;flex-shrink:0}
+h1{font-size:clamp(24px,5vw,32px);letter-spacing:-.045em;margin:0}
+.sub{font-size:13px;color:var(--muted);margin:5px 0 0}
+.summary{background:var(--green);color:white;border-radius:22px;padding:24px;margin-bottom:18px;display:flex;flex-direction:column;gap:16px}
+.summary-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.summary h2{font-size:14px;font-weight:600;margin:0;color:#e1f1e6}
+.number{font-size:36px;font-weight:760;font-variant-numeric:tabular-nums;letter-spacing:-.05em;line-height:1.2}
+.number small{font-size:14px;font-weight:600;letter-spacing:0;opacity:.9;margin-left:5px}
+.completed{font-size:13px;color:#e1f1e6}
+.track{height:7px;border-radius:99px;background:#ffffff2c;overflow:hidden}
+.fill{height:100%;width:0;background:#b9e497;border-radius:99px;transition:width .25s}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 5px 18px #203b2110}
+form{display:flex;gap:9px;align-items:stretch}
+input,button{font:inherit}
+input{flex:1;min-width:0;border:1px solid #cdd8cc;background:#fbfcfa;border-radius:12px;padding:13px 14px;color:var(--ink);font-size:16px}
+input::placeholder{color:#78847b}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;transition:background .16s,color .16s}
+button:focus-visible,input:focus-visible{outline:3px solid #84ad66;outline-offset:3px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.add{background:var(--green);color:white;font-weight:700;padding:0 17px;white-space:nowrap}
+.add:hover{background:#194d36}
+.filters{display:flex;gap:5px;margin:20px 0 6px;padding:4px;background:#f2f5f1;border-radius:12px}
+.filter{flex:1;background:transparent;font-weight:600;font-size:14px;color:var(--muted);min-height:39px}
+.filter[aria-pressed="true"]{color:var(--green);background:white;box-shadow:0 1px 4px #24382b18}
+ul{padding:0;margin:0;list-style:none}
+li{display:flex;align-items:flex-start;gap:11px;padding:15px 0;border-bottom:1px solid var(--line)}
+li:last-child{border-bottom:none}
+.check{flex-shrink:0;margin:0;appearance:none;width:23px;height:23px;border:2px solid #a8b8a8;border-radius:8px;background:white;cursor:pointer;position:relative}
+.check:checked{background:var(--green);border-color:var(--green)}
+.check:checked::after{content:"";position:absolute;width:6px;height:11px;border-right:2px solid white;border-bottom:2px solid white;transform:rotate(45deg);left:6px;top:2px}
+.task-label{flex:1;min-width:0;overflow-wrap:anywhere;font-size:16px;line-height:1.5;padding:0 2px;cursor:pointer}
+.done .task-label{text-decoration:line-through;color:#849088}
+.remove{min-height:28px;min-width:36px;background:transparent;color:var(--muted);font-size:20px;line-height:1;flex-shrink:0;margin-top:-2px}
+.remove:hover{background:#f9eeee;color:var(--danger)}
+.empty{color:var(--muted);text-align:center;padding:38px 6px 30px;font-size:14px;line-height:1.8}
+.footer{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.footer-note{font-size:12px;color:var(--muted)}
+.clear{min-height:38px;padding:4px 10px;background:transparent;color:var(--muted);font-size:13px;font-weight:600}
+.clear:hover:not(:disabled){background:#f9eeee;color:var(--danger)}
+.notice{font-size:13px;margin:12px 0 0;color:var(--danger)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0}
+@media(max-width:480px){main{padding:28px 14px 30px}.panel{padding:16px}.summary{padding:20px}.logo{width:44px;height:44px}.add{padding:0 14px}.remove{min-width:40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="logo" aria-hidden="true">✓</div>
+  <div><h1>ひとことタスク</h1><p class="sub">思いついたことを、すぐにメモ。</p></div>
+</header>
+<section class="summary" aria-label="タスクの進捗">
+  <div class="summary-head"><div><h2>未完了</h2><div class="number"><span id="remaining">0</span><small>件</small></div></div><span id="completed" class="completed">0 / 0 件完了</span></div>
+  <div class="track" role="progressbar" aria-label="完了率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div class="fill" id="fill"></div></div>
+</section>
+<section class="panel" aria-label="タスク一覧">
+  <form id="form">
+    <label for="task" class="sr-only">新しいタスク</label>
+    <input id="task" maxlength="200" placeholder="やることを入力…" autocomplete="off" required>
+    <button class="add" type="submit">＋ 追加</button>
+  </form>
+  <div class="filters" role="group" aria-label="表示するタスク">
+    <button type="button" class="filter" data-filter="all" aria-pressed="true">すべて</button>
+    <button type="button" class="filter" data-filter="open" aria-pressed="false">未完了</button>
+    <button type="button" class="filter" data-filter="done" aria-pressed="false">完了</button>
+  </div>
+  <ul id="list"></ul>
+  <p class="empty" id="empty">やることを入力して追加しよう。</p>
+  <div class="footer">
+    <span class="footer-note" id="storage">この端末のブラウザに保存</span>
+    <button type="button" class="clear" id="clear" disabled>完了済みを削除</button>
+  </div>
+  <p role="status" class="notice" id="notice" hidden></p>
+  <span class="sr-only" role="status" aria-live="polite" id="announcement"></span>
+</section>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const KEY = "hitokoto-tasks-v1";
+let tasks = [];
+let filter = "all";
+let storageAvailable = true;
+function showWarning(){
+  storageAvailable = false;
+  $("storage").textContent = "端末への保存を利用できません";
+  $("notice").hidden = false;
+  $("notice").textContent = "今の操作はできるけれど、ページを閉じるとデータが消える可能性があります。";
+}
+try {
+  const raw = localStorage.getItem(KEY);
+  if (raw) {
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) tasks = parsed.filter(t => t && typeof t.id === "string" && typeof t.text === "string" && typeof t.done === "boolean");
+  }
+} catch (_) { showWarning(); }
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(tasks)); }
+  catch (_) { if (storageAvailable) showWarning(); }
+}
+function update(message) {
+  save();
+  render();
+  if (message) $("announcement").textContent = message;
+}
+function render() {
+  const n = tasks.filter(t => t.done).length;
+  $("remaining").textContent = String(tasks.length - n);
+  $("completed").textContent = n + " / " + tasks.length + " 件完了";
+  const percent = tasks.length ? Math.round(n / tasks.length * 100) : 0;
+  $("fill").style.width = percent + "%";
+  $("progress").setAttribute("aria-valuenow", String(percent));
+  $("clear").disabled = n === 0;
+  document.querySelectorAll(".filter").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === filter)));
+  const visible = tasks.filter(t => filter === "all" || (filter === "done" ? t.done : !t.done));
+  const list = $("list");
+  list.replaceChildren();
+  $("empty").hidden = visible.length !== 0;
+  $("empty").textContent = tasks.length === 0 ? "やることを入力して追加しよう。" : filter === "done" ? "完了したタスクはまだありません。" : "未完了のタスクはありません。";
+  visible.forEach(t => {
+    const li = document.createElement("li");
+    li.classList.toggle("done", t.done);
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.className = "check";
+    checkbox.id = "task-" + t.id;
+    checkbox.checked = t.done;
+    checkbox.addEventListener("change", () => {
+      t.done = checkbox.checked;
+      update(t.done ? "タスクを完了しました。" : "未完了に戻しました。");
+      const next = document.getElementById(checkbox.id);
+      if (next) next.focus(); else $("task").focus();
+    });
+    const label = document.createElement("label");
+    label.className = "task-label";
+    label.htmlFor = checkbox.id;
+    label.textContent = t.text;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", t.text + " を削除");
+    remove.addEventListener("click", () => {
+      tasks = tasks.filter(item => item.id !== t.id);
+      update("タスクを削除しました。");
+      $("task").focus();
+    });
+    li.append(checkbox,label,remove);
+    list.append(li);
+  });
+}
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const text = $("task").value.trim();
+  if (!text) return;
+  const id = typeof crypto.randomUUID === "function" ? crypto.randomUUID() : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+  tasks.unshift({id,text,done:false});
+  $("task").value = "";
+  if (filter === "done") filter = "all";
+  update("タスクを追加しました。");
+  $("task").focus();
+});
+document.querySelectorAll(".filter").forEach(b => b.addEventListener("click", () => {filter = b.dataset.filter;render();}));
+$("clear").addEventListener("click", () => {
+  tasks = tasks.filter(t => !t.done);
+  update("完了したタスクを削除しました。");
+  $("task").focus();
+});
+render();
+</script>
+</body>
+</html>
